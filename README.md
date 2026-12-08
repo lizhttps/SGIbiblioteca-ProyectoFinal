@@ -1,65 +1,41 @@
-# 📚 SGIbiblioteca — Proyecto Final (Programación III)
+# 📚 SGIbiblioteca — Proyecto Final (Programación III / ITLA)
 
-Sistema de Gestión Integral de Biblioteca (**SGIbiblioteca**) desarrollado en **ASP.NET Core 8**, implementado bajo metodología **Agile-Scrum** junto con su suite de **pruebas automatizadas con Selenium WebDriver** para el **Proyecto Final de Programación III (ITLA)**.
-
----
-
-## 🎯 Descripción del Sistema
-
-**SGIbiblioteca** es una plataforma web y API REST orientada a automatizar los procesos principales de una biblioteca institucional, permitiendo administrar usuarios, catálogo de libros, préstamos, devoluciones, penalizaciones, notificaciones y reportes.
-
-### Módulos del Sistema
-- **Autenticación y Roles (`Account`):** Inicio/cierre de sesión con *Cookie Authentication* y control de acceso por roles (`Bibliotecario`, `Estudiante`, `Docente`).
-- **Gestión de Libros (`Libro`):** Registro, consulta, detalle, edición y eliminación del catálogo e inventario.
-- **Gestión de Préstamos (`Prestamo`):** Registro y seguimiento de préstamos de ejemplares.
-- **Gestión de Devoluciones (`Devolucion`):** Control de retorno de libros y actualización de inventario.
-- **Penalizaciones (`Penalizacion`):** Administración de sanciones por retrasos o incumplimientos.
-- **Notificaciones (`Notificacion`):** Gestión de avisos y alertas para los usuarios.
-- **Gestión de Usuarios (`Usuario`):** Administración de usuarios del sistema.
-- **Reportes (`Reporte`):** Generación de vistas de reporte del sistema.
+Repositorio del **Proyecto Final de Programación III (ITLA)** sobre el **Sistema de Gestión Integral de Biblioteca (`SGIbiblioteca`)**, gestionado bajo metodología **Agile-Scrum** (Proyecto Jira: `SGIPF`) con suite de pruebas automatizadas E2E en **Selenium WebDriver** (`SGI.SeleniumTests`).
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## 🛠️ Tecnologías del Proyecto
 
-- **Framework:** .NET 8 (ASP.NET Core 8 MVC + Web API REST)
+- **Backend / Web:** ASP.NET Core 8 MVC (`SGI.WEB`) + Web API REST (`SGI.APII`)
 - **ORM y Base de Datos:** Entity Framework Core 8 + SQL Server (`SigebiDB`)
-- **Frontend:** Razor Views, Bootstrap, jQuery
-- **Pruebas Automatizadas:** Selenium WebDriver (patrón *Page Object Model*)
-- **Gestión Ágil:** Agile-Scrum
+- **Frontend:** Razor Views + Bootstrap + jQuery
+- **Autenticación:** Cookie Authentication con roles (`Bibliotecario`, `Estudiante`, `Docente`)
+- **Pruebas Automatizadas E2E:** NUnit + Selenium WebDriver 4 + Page Object Model (`SGI.SeleniumTests`)
 
 ---
 
-## 📦 Arquitectura de la Solución (`SGIbiblioteca.sln`)
+## 🧪 Cobertura de Pruebas Automatizadas (`US-01` a `US-10`)
 
-| Capa | Proyecto | Descripción |
-|---|---|---|
-| Dominio | `SGIbiblioteca.Domain` | Entidades de negocio, interfaces y contratos de repositorio |
-| Aplicación | `SGI.Application` | Servicios de negocio y DTOs |
-| Persistencia | `SGI.Persistence` | Repositorios y `SigebiContext` (Entity Framework Core) |
-| Infraestructura | `SGI.Infraestructure` / `SGI.IO` | Servicios externos e inyección de dependencias (`SGI.IOC`) |
-| API REST | `SGI.APII` | Web API REST (`https://localhost:7289/api/`) |
-| Presentación | `SGI.WEB` | Aplicación web ASP.NET Core MVC (`https://localhost:7044`) |
-| Pruebas E2E | `SGI.SeleniumTests` | Pruebas automatizadas de interfaz con Selenium WebDriver |
+- **Herramienta:** Selenium WebDriver *(sin uso de Selenium IDE)*
+- **Historias de usuario cubiertas (`SGIPF`):**
+  - `US-01` (`US01_LoginTests.cs`): Inicio y cierre de sesión como Bibliotecario.
+  - `US-02` (`US02_CreateLibroTests.cs`): Registro de nuevo libro en el catálogo.
+  - `US-03` (`US03_ReadLibroTests.cs`): Consulta de listado, buscador y detalle de libros.
+  - `US-04` (`US04_UpdateLibroTests.cs`): Modificación de libros existentes.
+  - `US-05` (`US05_DeleteLibroTests.cs`): Eliminación lógica de libros.
+  - `US-06` (`US06_PrestamoSolicitarTests.cs`): Solicitud y consulta de préstamos por rol y notificación al bibliotecario.
+  - `US-07` (`US07_AprobarRechazarPrestamoTests.cs`): Aprobación/rechazo de préstamos, validación de fecha límite y notificaciones.
+  - `US-08` (`US08_DevolucionTests.cs`): Registro de devoluciones, cierre de préstamo y bloqueo contra duplicados.
+  - `US-09` (`US09_UsuarioCrudTests.cs`): Gestión CRUD de usuarios y control de acceso por rol.
+  - `US-10` (`US10_PenalizacionYReportesTests.cs`): Penalizaciones con cierre automático de préstamo y reportes bibliotecarios.
 
----
-
-## 🧪 Pruebas Automatizadas (`SGI.SeleniumTests`)
-
-Las pruebas automatizadas están implementadas en C# utilizando **Selenium WebDriver** bajo el patrón **Page Object Model (POM)**:
-
-- **`Pages/`:** Clases de mapeo de páginas (`LoginPage`, `LibroIndexPage`, `LibroCreatePage`, `LibroDetailsPage`, `LibroEditPage`, `LibroDeletePage`).
-- **`Tests/`:** Casos de prueba automatizados por historia de usuario (caminos felices, pruebas negativas y pruebas de límites).
-- **`Utils/`:** Fábrica de navegador (`DriverFactory`), captura de pantallas (`ScreenshotHelper`) y generación automática de reporte HTML (`HtmlReportGenerator`).
-
-### Evidencias Generadas
-Al ejecutar la suite de pruebas se generan automáticamente:
-- Reporte HTML de ejecución en `reports/TestReport.html`
-- Capturas de pantalla por escenario en `screenshots/`
+- **Evidencias generadas automáticamente al ejecutar la suite:**
+  - Reporte HTML con resultados de ejecución ([`reports/TestReport.html`](reports/TestReport.html))
+  - Capturas de pantalla automáticas por cada escenario ([`screenshots/`](screenshots/))
 
 ---
 
-## 🚀 Cómo Ejecutar el Proyecto y las Pruebas
+## 🚀 Cómo Ejecutar la Aplicación y las Pruebas
 
 ### 1. Clonar el repositorio
 ```bash
@@ -68,9 +44,9 @@ cd SGIbiblioteca-ProyectoFinal
 ```
 
 ### 2. Configurar la base de datos
-Verifica la cadena de conexión `SigebiDB` en `SGI.APII/appsettings.json` apuntando a tu instancia de SQL Server.
+Verificar la cadena de conexión `SigebiDB` en `SGI.APII/appsettings.json` apuntando a tu instancia de SQL Server.
 
-### 3. Iniciar la API y la Aplicación Web (en terminales separadas)
+### 3. Iniciar la API y la Web (en ese orden)
 ```powershell
 # Terminal 1 — Iniciar SGI.APII (https://localhost:7289)
 dotnet run --project SGI.APII --launch-profile https
@@ -79,18 +55,36 @@ dotnet run --project SGI.APII --launch-profile https
 dotnet run --project SGI.WEB --launch-profile https
 ```
 
-### 4. Configurar credenciales y ejecutar las pruebas automatizadas
-Crea el archivo `SGI.SeleniumTests/appsettings.Local.json` con las credenciales de un usuario `Bibliotecario` válido:
+### 4. Ejecutar las pruebas automatizadas con Selenium
+Crear `SGI.SeleniumTests/appsettings.Local.json` con las credenciales de un usuario `Bibliotecario`:
 ```json
 {
   "SeleniumSettings": {
+    "BaseUrl": "https://localhost:7044",
+    "Browser": "Firefox",
+    "Headless": false,
+    "TimeoutSeconds": 10,
     "BibliotecarioEmail": "correo@ejemplo.com",
     "BibliotecarioPassword": "tu_password"
   }
 }
 ```
-
-Con la API y la Web en ejecución, corre la suite de Selenium desde la raíz del proyecto:
+Luego ejecutar:
 ```powershell
 dotnet test SGI.SeleniumTests/SGI.SeleniumTests.csproj
 ```
+El reporte HTML se genera automáticamente en `reports/TestReport.html` junto con las capturas en `screenshots/`.
+
+---
+
+## 📦 Arquitectura de `SGIbiblioteca`
+
+| Capa | Proyecto | Descripción |
+|---|---|---|
+| Dominio | `SGIbiblioteca.Domain` | Entidades y contratos |
+| Aplicación | `SGI.Application` | Servicios de negocio y DTOs |
+| Persistencia | `SGI.Persistence` | Repositorios y `SigebiContext` (EF Core) |
+| Infraestructura | `SGI.Infraestructure` / `SGI.IO` | Inyección de dependencias |
+| API | `SGI.APII` | Web API REST (`https://localhost:7289/api/`) |
+| Presentación | `SGI.WEB` | ASP.NET Core MVC (`https://localhost:7044`) |
+| Pruebas E2E | `SGI.SeleniumTests` | Suite NUnit + Selenium WebDriver (POM) |

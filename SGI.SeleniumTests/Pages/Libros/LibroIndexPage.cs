@@ -69,5 +69,23 @@ namespace SGI.SeleniumTests.Pages
                 ?? throw new NoSuchElementException($"No se encontro la tarjeta de '{text}'.");
             card.FindElement(By.CssSelector("a[href*='/Libro/Delete/']")).Click();
         }
+
+        public void ClickSolicitarForBook(string text)
+        {
+            var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
+                ?? throw new NoSuchElementException($"No se encontro la tarjeta de '{text}'.");
+            card.FindElement(By.CssSelector("a[href*='/Prestamo/Solicitar']")).Click();
+        }
+
+        public int GetBookId(string text)
+        {
+            var card = GetVisibleCards().FirstOrDefault(c => c.Text.Contains(text, StringComparison.OrdinalIgnoreCase))
+                ?? throw new NoSuchElementException($"No se encontro la tarjeta de '{text}'.");
+            var href = card.FindElement(By.CssSelector("a[href*='/Libro/Details/']")).GetDomAttribute("href") ?? string.Empty;
+            var segment = href.TrimEnd('/').Split('/').LastOrDefault();
+            return int.TryParse(segment, out var id)
+                ? id
+                : throw new InvalidOperationException($"No se pudo extraer el ID del libro desde '{href}'.");
+        }
     }
 }

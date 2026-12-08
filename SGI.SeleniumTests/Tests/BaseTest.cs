@@ -86,10 +86,62 @@ namespace SGI.SeleniumTests.Tests
         protected void IniciarSesionAdmin()
         {
             VerificarCredenciales();
+            IniciarSesionCon(Settings.BibliotecarioEmail, Settings.BibliotecarioPassword);
+        }
+
+        protected void IniciarSesionCon(string correo, string password)
+        {
+            CerrarSesionSiActiva();
             var login = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
             login.Navigate();
-            login.Login(Settings.BibliotecarioEmail, Settings.BibliotecarioPassword);
+            login.Login(correo, password);
             Wait.Until(d => login.IsLogoutButtonVisible());
+        }
+
+        protected void CerrarSesionSiActiva()
+        {
+            var login = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            if (login.IsLogoutButtonVisible())
+            {
+                login.Logout();
+            }
+        }
+
+        protected (string Correo, string Password, string NombreCompleto) RegistrarYLoginEstudiante(string prefijo = "Est")
+        {
+            CerrarSesionSiActiva();
+            var marca = DateTime.Now.ToString("yyyyMMddHHmmssfff");
+            var nombre = prefijo;
+            var apellido = $"Prueba {marca.Substring(marca.Length - 6)}";
+            var correo = $"{prefijo.ToLower()}.{marca}@test.com";
+            const string password = "TestUser123!";
+
+            var registro = new RegisterPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            registro.Navigate();
+            registro.Register(nombre, apellido, correo, password, "Estudiante");
+
+            var login = new LoginPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            Wait.Until(d => !d.Url.Contains("/Account/Register", StringComparison.OrdinalIgnoreCase) && login.IsOnLoginPage());
+
+            login.Login(correo, password);
+            Wait.Until(d => login.IsLogoutButtonVisible());
+
+            return (correo, password, $"{nombre} {apellido}");
+        }
+
+        protected void SolicitarPrestamoComoEstudiante(string tituloLibro)
+        {
+            var catalogo = new LibroIndexPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            catalogo.Navigate();
+            catalogo.Search(tituloLibro);
+            catalogo.ClickSolicitarForBook(tituloLibro);
+
+            var solicitar = new PrestamoSolicitarPage(Driver, Settings.BaseUrl, Settings.TimeoutSeconds);
+            Wait.Until(d => solicitar.IsConfirmationLoaded());
+            solicitar.ConfirmarSolicitud();
+
+            Wait.Until(d => d.Url.EndsWith("/Libro", StringComparison.OrdinalIgnoreCase) ||
+                            d.Url.Contains("/Libro/Index", StringComparison.OrdinalIgnoreCase));
         }
 
         protected string CrearLibroPrueba(string prefijo = "Libro Prueba")
